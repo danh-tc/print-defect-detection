@@ -72,7 +72,7 @@ Ba thư mục dùng chung tên file, nên `train/A/x.png`, `train/B/x.png` và `
 | `line`      | Vệt mực dài theo chiều chạy máy             |   143 |  17 |   18 |
 | `pinhole`   | Lỗ nhỏ mất mực do bụi trên bản in hoặc giấy |   328 |  41 |   42 |
 
-Số lượng lấy theo README gốc của dataset. Chạy `python scripts/data_audit.py` để kiểm tra mask, độ tương phản, ảnh trùng lặp giữa các tập và các thống kê khác. Dữ liệu mất cân bằng khá mạnh (`line` chỉ có 143 mẫu train), cần lưu ý khi train và khi đánh giá theo từng loại lỗi.
+Số lượng lấy theo README gốc của dataset. Chạy `python scripts/data_audit.py` để kiểm tra mask, độ tương phản, ảnh trùng lặp giữa các tập và các thống kê khác. Các đặc điểm và vấn đề đã phát hiện được ghi trong [docs/dataset_notes.md](docs/dataset_notes.md). Dữ liệu mất cân bằng khá mạnh (`line` chỉ có 143 mẫu train), cần lưu ý khi train và khi đánh giá theo từng loại lỗi.
 
 ## Cấu trúc dự án
 
@@ -80,6 +80,7 @@ Số lượng lấy theo README gốc của dataset. Chạy `python scripts/data
 .
 ├── main.py             # tải và giải nén dataset từ Zenodo
 ├── scripts/data_audit.py  # thống kê và kiểm tra dataset (kết quả ở outputs/data_audit/)
+├── docs/dataset_notes.md  # ghi chú đặc điểm và vấn đề của dataset
 ├── requirements.txt    # thư viện Python
 ├── setup.sh            # setup cho Linux / macOS
 ├── setup.ps1           # setup cho Windows
