@@ -78,14 +78,29 @@ Số lượng lấy theo README gốc của dataset. Chạy `python scripts/data
 
 ```
 .
-├── main.py             # tải và giải nén dataset từ Zenodo
-├── scripts/data_audit.py  # thống kê và kiểm tra dataset (kết quả ở outputs/data_audit/)
-├── docs/dataset_notes.md  # ghi chú đặc điểm và vấn đề của dataset
-├── requirements.txt    # thư viện Python
-├── setup.sh            # setup cho Linux / macOS
-├── setup.ps1           # setup cho Windows
-├── setup.bat           # chạy setup.ps1 mà không cần đổi ExecutionPolicy
-└── zenodo_data/        # dataset (không commit lên git)
+├── main.py                       # tải và giải nén dataset từ Zenodo
+├── src/pdcd/                     # package: đọc dữ liệu, metric, model (TinyCD, LightCDNet)
+├── scripts/
+│   ├── data_audit.py             # thống kê và kiểm tra dataset (kết quả ở outputs/data_audit/)
+│   ├── make_splits.py            # tạo splits/*.txt, gồm val/test đã loại ảnh trùng với train
+│   ├── classical_baselines.py    # RGB diff, ΔE và các biến thể (không cần GPU)
+│   ├── train.py                  # train và đánh giá một model DL
+│   └── benchmark_speed.py        # đo tham số, FLOPs, latency CPU/GPU
+├── splits/                       # danh sách ảnh cho từng tập
+├── docs/
+│   ├── dataset_notes.md          # đặc điểm và vấn đề của dataset
+│   └── pilot_results.md          # kết quả pilot benchmark
+├── requirements.txt              # thư viện Python (chưa gồm PyTorch)
+├── setup.sh / setup.ps1 / setup.bat
+└── zenodo_data/                  # dataset (không commit lên git)
 ```
 
-`.venv/`, `zenodo_data/`, file zip và checkpoint model đã được liệt kê trong `.gitignore`.
+`.venv/`, `zenodo_data/`, `outputs/`, `runs/`, file zip và checkpoint model đã được liệt kê trong `.gitignore`.
+
+### PyTorch
+
+`requirements.txt` không có PyTorch, vì bản cài phụ thuộc vào GPU. Cần cài riêng sau khi chạy setup. Ví dụ với GPU RTX 50xx (cần CUDA 12.8 trở lên):
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+```
