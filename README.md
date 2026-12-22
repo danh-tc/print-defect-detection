@@ -57,7 +57,7 @@ zenodo_data/
 
 - `A/`: ảnh master (mẫu chuẩn, không lỗi)
 - `B/`: ảnh target (có lỗi)
-- `OUT/`: mask nhị phân vùng lỗi (1 = lỗi, 0 = nền)
+- `OUT/`: mask vùng lỗi. README gốc ghi là nhị phân, nhưng thực tế mask là ảnh RGB 3 kênh giống nhau với giá trị 0–255: viền vùng lỗi có giá trị trung gian. Phải chọn ngưỡng nhị phân hóa (ví dụ `> 127`) và ghi rõ khi báo kết quả.
 
 Ba thư mục dùng chung tên file, nên `train/A/x.png`, `train/B/x.png` và `train/OUT/x.png` là một bộ. Tên file bắt đầu bằng loại lỗi, ví dụ `blackspot_taktpixel_tech_back_00018_0046.png`.
 
@@ -72,13 +72,14 @@ Ba thư mục dùng chung tên file, nên `train/A/x.png`, `train/B/x.png` và `
 | `line`      | Vệt mực dài theo chiều chạy máy             |   143 |  17 |   18 |
 | `pinhole`   | Lỗ nhỏ mất mực do bụi trên bản in hoặc giấy |   328 |  41 |   42 |
 
-Số lượng lấy theo README gốc của dataset. Dữ liệu mất cân bằng khá mạnh (`line` chỉ có 143 mẫu train), cần lưu ý khi train và khi đánh giá theo từng loại lỗi.
+Số lượng lấy theo README gốc của dataset. Chạy `python scripts/data_audit.py` để kiểm tra mask, độ tương phản, ảnh trùng lặp giữa các tập và các thống kê khác. Dữ liệu mất cân bằng khá mạnh (`line` chỉ có 143 mẫu train), cần lưu ý khi train và khi đánh giá theo từng loại lỗi.
 
 ## Cấu trúc dự án
 
 ```
 .
 ├── main.py             # tải và giải nén dataset từ Zenodo
+├── scripts/data_audit.py  # thống kê và kiểm tra dataset (kết quả ở outputs/data_audit/)
 ├── requirements.txt    # thư viện Python
 ├── setup.sh            # setup cho Linux / macOS
 ├── setup.ps1           # setup cho Windows

@@ -1,1 +1,7 @@
 requests>=2.31
+numpy>=2.0
+pillow>=10.0
+scipy>=1.11
+scikit-image>=0.24
+pandas>=2.1
+matplotlib>=3.8
